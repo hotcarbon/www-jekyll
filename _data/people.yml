@@ -3,11 +3,14 @@
 
 steering:
   - { name: George Porter, affiliation: UC San Diego }
-  - { name: Tom Anderson, affiliation: University of Washington }
   - { name: Colleen Josephson, affiliation: UC Santa Cruz }
   - { name: Carole-Jean Wu, affiliation: Meta AI }
   - { name: Romain Jacob, affiliation: ETH Zürich }
   - { name: Udit Gupta, affiliation: Cornell }
+
+steering-former:
+  - { name: Tom Anderson, affiliation: University of Washington }
+
 
 publicity:
   - { name: Romain Jacob, affiliation: ETH Zürich }

@@ -7,6 +7,10 @@ permalink: /organizers/
 
 {% include people.html people=site.data.people.steering %}
 
+#### Former members
+
+{% include people.html people=site.data.people.steering-former %}
+
 ## Publicity chair
 
 {% include people.html people=site.data.people.publicity %}
