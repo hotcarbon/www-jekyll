@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body class="layout-{{ page.layout }}">
+<a class="skip" href="#content">Skip to content</a>
+{%- assign _current = site.data.editions | where: "year", site.current_edition | first %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% include logo.svg %}
+      <span class="brand-name">HotCarbon</span>
+      <span class="brand-sub">{{ site.subtitle }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {% include nav.html %}
+    </nav>
+    {%- comment -%}
+      On phones the navigation above is hidden and this menu takes its
+      place. It is a plain <details> element, so it opens without JavaScript.
+    {%- endcomment %}
+    <details class="menu">
+      <summary><span class="menu-label-open">Menu</span><span class="menu-label-close">Close</span></summary>
+      <nav class="menu-panel" aria-label="Main">
+        {% include nav.html %}
+      </nav>
+    </details>
+    {%- comment -%}
+      Pages of past editions open the list of years under "Past editions"
+      (see nav.html, which sets _past_year). The next edition box would
+      follow that list and read like one more year, so it is left out there.
+    {%- endcomment %}
+    {%- unless page.url == "/past/" or _past_year %}
+    <div class="side-edition">
+      <p class="side-label">Next edition</p>
+      <p class="side-year">HotCarbon {{ _current.year }}</p>
+      {%- if _current.dates %}
+      <p>{{ _current.dates }}<br>{{ _current.location }}</p>
+      {%- for _d in _current.deadlines %}
+      <p class="side-deadline"><span>{{ _d.label }}</span> {{ _d.date }}</p>
+      {%- endfor %}
+      {%- else %}
+      <p>Dates and location to be announced.</p>
+      {%- endif %}
+    </div>
+    {%- endunless %}
+  </aside>
+  <div class="main-col">
+    <main id="content">
+{{ content }}
+    </main>
+    <footer class="site-footer">
+      {% include footer.html %}
+    </footer>
+  </div>
+</div>
+</body>
+</html>

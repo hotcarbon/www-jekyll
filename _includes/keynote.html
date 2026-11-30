@@ -1,17 +1,22 @@
-<div>
-    {%if include.keynote.video%}
-    <div style="display: inline-block; width: 65%; vertical-align: top;">
-        <!-- {{ include.keynote.title }} -->
-        <!-- <br> -->
-        {{include.keynote.authors | markdownify }}
-    </div><div style="display: inline-block; width: 10%; vertical-align: top;">
-    </div><div style="display: inline-block; width: 25%; vertical-align: top;">
-    <a href="{{include.keynote.video}}">
-        <img src="/assets/images/-Video-red.svg"></a>
-    </div>
-    {%else%}
-        {{include.keynote.authors | markdownify }}
-    {%endif%}
-    <!-- Abstract -->
-    <blockquote style="margin-top: 0;">{{include.keynote.abstract | markdownify }}</blockquote>
-</div>
+{%- comment -%}
+  A keynote. It is shown like a paper session with one talk, so title,
+  speaker, abstract and links look the same as for papers.
+  Called from program.html and session.html.
+{%- endcomment -%}
+{%- assign _kn = include.keynote %}
+<section class="session keynote">
+  <header class="session-head">
+    {%- if include.session.start %}
+    <p class="time">{{ include.session.start }}&ndash;{{ include.session.stop }}</p>
+    {%- elsif _kn.start %}
+    <p class="time">{{ _kn.start }}&ndash;{{ _kn.stop }}</p>
+    {%- endif %}
+    <h4><span class="session-number">Keynote</span></h4>
+    {%- if include.session.chair %}
+    <p class="chair">Chair: {{ include.session.chair }}</p>
+    {%- endif %}
+  </header>
+  <ol class="papers">
+    {%- include paper.html paper=_kn %}
+  </ol>
+</section>

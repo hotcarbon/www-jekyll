@@ -1,21 +1,6 @@
-<!-- <div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-
-    {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endunless %}
-  </ul>
-</div> -->
-
-<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+<p>&copy; {{ site.time | date: '%Y' }} HotCarbon, the Workshop on Sustainable Computer Systems.</p>
+<p>This site is static: no JavaScript, no web fonts, no trackers. <a href="{{ site.repository }}">Source on GitHub</a> &middot; <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+{%- assign _fp = site.data.footprint %}
+{%- if _fp %}
+<p class="footprint">The home page takes {{ _fp.render_energy_mwh }} mWh to load{% if _fp.scroll_energy_mwh %}, {{ _fp.scroll_energy_mwh }} mWh to scroll{% endif %} and {{ _fp.transfer_kb }} kB of data. <a href="{{ _fp.details }}" title="Measured on {{ _fp.measured | date: '%-d %B %Y' }}">Measurement details</a></p>
+{%- endif %}

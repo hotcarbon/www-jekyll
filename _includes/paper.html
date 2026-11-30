@@ -1,56 +1,28 @@
-<div style="margin-bottom: 20px;">
-    {%if include.paper.pdf%}
-    <div style="display: inline-block; width: 65%; vertical-align: top;">
-        <p><a href="{{ include.paper.pdf | relative_url }}">
-            <strong>{{ include.paper.title }}</strong>
-        </a></p>
-        <!-- Award -->
-        {%if include.paper.award%}
-        <p class="notice--primary"><i class="fa-solid fa-award" style="margin-right:0.75em;"></i>{{include.paper.award}}</p>
-        {%endif%}
-        <!-- Authors -->
-        {%if include.paper.authors%}
-        {{include.paper.authors | markdownify }}
-        {%endif%}
-        {%if include.paper.author-list%}
-            <ul>
-            {% for author in include.paper.author-list %}
-                <li>{{author}}</li>{% endfor %}
-            </ul>
-        {%endif%}
-    </div><div style="display: inline-block; width: 10%; vertical-align: top;">
-    </div><div style="display: inline-block; width: 25%; vertical-align: top;">
-        <!-- PDF -->
-        <a href="{{include.paper.pdf  | relative_url }}">
-            <img src="/assets/images/-PDF-blue.svg"></a>
-        <!-- Video -->
-        {%if include.paper.video%}
-        <br>
-        <a href="{{include.paper.video}}">
-            <img src="/assets/images/-Video-red.svg"></a>
-        {%endif%}
-        {%if include.paper.slides%}
-        <br>
-        <a href="{{include.paper.slides}}">
-            <img src="/assets/images/-Slides-seagreen.svg"></a>
-        {%endif%}
-    </div>
-    {%else%}
-    <div style="display: inline-block; width: 100%; vertical-align: top;">
-        <p><strong>{{ include.paper.title }}</strong></p>
-        <!-- <h6>{{ include.paper.title }}</h6> -->
-        {%if include.paper.authors%}
-        <br>
-        <!-- Authors -->
-        {{include.paper.authors | markdownify }}
-        {%endif%}
-        {%if include.paper.author-list%}
-            <ul>
-            {% for author in include.paper.author-list %}
-                <li>{{author}}</li>{% endfor %}
-            </ul>
-        {%endif%}
-    </div>
-    {%endif%}
-</div>
-
+{%- comment -%}
+  One paper or talk. Papers and keynotes use the same markup, so they look
+  the same in the program. Accepts either `authors` (a string) or
+  `author-list` (one "Name (Affiliation)" entry per author). `abstract`,
+  `award`, `pdf`, `slides` and `video` are optional. Local PDF and slide
+  links show their file size (see _plugins/file_size.rb). A Transcript link
+  appears when a file in _transcripts has the same `video` URL.
+{%- endcomment -%}
+{%- assign _pp = include.paper -%}
+{%- assign _alist = _pp['author-list'] %}
+<li class="paper">
+  <p class="paper-title">{% if _pp.pdf %}<a href="{{ _pp.pdf | relative_url }}" target="_blank" rel="noopener">{{ _pp.title | strip }}</a>{% else %}{{ _pp.title | strip }}{% endif %}{% if _pp.award %} <span class="award">{{ _pp.award }}</span>{% endif %}</p>
+  <p class="authors">{% include authors.html list=_alist text=_pp.authors %}</p>
+  {%- if _pp.pdf or _pp.slides or _pp.video %}
+  <p class="links">
+    {%- if _pp.pdf %}{% assign _size = _pp.pdf | file_size %}<a href="{{ _pp.pdf | relative_url }}" target="_blank" rel="noopener">PDF{% if _size != "" %} <span class="size">{{ _size }}</span>{% endif %}</a>{% endif -%}
+    {%- if _pp.slides %}{% assign _size = _pp.slides | file_size %}<a href="{{ _pp.slides | relative_url }}" target="_blank" rel="noopener">Slides{% if _size != "" %} <span class="size">{{ _size }}</span>{% endif %}</a>{% endif -%}
+    {%- if _pp.video %}<a href="{{ _pp.video }}" target="_blank" rel="noopener">Video</a>{% endif -%}
+    {%- if _pp.video and _pp.video != "" %}{% assign _tr = site.transcripts | where: "video", _pp.video | first %}{% if _tr %}<a href="{{ _tr.url | relative_url }}">Transcript</a>{% endif %}{% endif -%}
+  </p>
+  {%- endif %}
+  {%- if _pp.abstract %}
+  <details class="abstract">
+    <summary>Abstract</summary>
+    {{ _pp.abstract | markdownify }}
+  </details>
+  {%- endif %}
+</li>
